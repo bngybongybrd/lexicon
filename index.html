@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexicon tutors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="owl-half" viewBox="0 0 100 100"><path d="M48 14 C40 8 28 10 24 18 C14 18 8 28 12 36 C6 42 8 54 16 58 C14 66 22 74 30 72 C34 80 46 80 48 74 Z" style="fill:var(--ob);stroke:var(--ob)" stroke-width="2.2" stroke-linejoin="round"/><g fill="none" style="stroke:var(--ol)" stroke-width="2.4" stroke-linecap="round"><path d="M24 26 Q32 22 36 30"/><path d="M38 18 Q44 24 42 32"/><path d="M24 64 Q32 68 38 64"/><path d="M14 44 Q18 48 16 54"/></g></symbol>
+<symbol id="owl" viewBox="0 0 100 100"><use href="#owl-half" width="100" height="100"/><use href="#owl-half" width="100" height="100" transform="translate(100 0) scale(-1 1)"/><circle cx="34" cy="46" r="11" style="fill:var(--ol)"/><circle cx="66" cy="46" r="11" style="fill:var(--ol)"/><circle cx="36" cy="48" r="5" style="fill:var(--ob)"/><circle cx="68" cy="48" r="5" style="fill:var(--ob)"/><path d="M45 57 H55 L50 69 Z" fill="#F2A33A"/></symbol>
+</svg>
+
+<header class="top">
+<a class="brand" href="#" aria-label="Lexicon, home"><svg class="owl" viewBox="0 0 100 100" aria-hidden="true"><use href="#owl"/></svg><span class="wm">Le<i>x</i>icon</span></a>
+<nav class="nav" aria-label="Main">
+<a href="#" data-nav="home">Tutors</a><a href="#onyx" data-nav="onyx">Onyx</a><a href="#euler" data-nav="euler">Euler</a><a href="#about" data-nav="about">About</a>
+<button class="btn" data-scroll="contact">For your course</button>
+</nav>
+</header>
+
+<main>
+<!-- HOME -->
+<div id="v-home">
+<section class="band">
+<div class="wrap">
+<div class="hero-head">
+<h1>Ask a question. Choose how it gets answered.</h1>
+<p class="prose">Lexicon makes a named tutor for each subject, built on the materials of your course. Every tutor can answer you directly, teach you with questions, or follow where you want to go.</p>
+</div>
+<div class="demo" id="demo-home"></div>
+<p class="note">Sample conversations, written to show each mode.</p>
+</div>
+</section>
+
+<section id="tutors">
+<div class="band" style="padding-top:0;padding-bottom:clamp(28px,4vw,48px)"><div class="wrap intro">
+<h2>Meet the tutors</h2>
+<p class="prose">Each one is grounded in a single subject and the course materials behind it, and each has its own name and way of teaching.</p>
+</div></div>
+<div id="roster"></div>
+<article class="row next">
+<div class="wrap row-in">
+<div class="q" aria-hidden="true">?</div>
+<div><h3 class="name">The next tutor</h3><p class="subj">Subject to be decided</p><p class="prose">A new subject is on the way. Tell us which course you'd want a tutor for.</p><button class="btn" data-scroll="contact" style="margin-top:18px">Tell us your course</button></div>
+</div>
+</article>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>How every tutor is built</h2>
+<dl class="facts">
+<div><dt>Built on your syllabus</dt><dd>Answers come from your course materials, so the tutor uses your lecturer's terms, notation and examples.</dd></div>
+<div><dt>Adapts to how you learn</dt><dd>It changes its pace and its hints to match what you already know.</dd></div>
+<div><dt>Tutor and chatbot in one</dt><dd>Switch between quick answers and guided teaching in the same conversation.</dd></div>
+</dl>
+</div>
+</section>
+</div>
+
+<!-- TUTOR (Onyx, Euler) -->
+<div id="v-tutor" hidden></div>
+
+<!-- ABOUT -->
+<div id="v-about" hidden>
+<section class="band">
+<div class="wrap">
+<div class="hero-head">
+<h1>Two founders. Names coming soon.</h1>
+<p class="prose">We build AI tutors that answer, teach and let students steer, one for every course. The people behind them are staying out of the spotlight, for now.</p>
+</div>
+<div class="founders">
+<figure><svg viewBox="0 0 200 150" role="img" aria-label="Silhouette of the first founder, not yet revealed"><circle cx="100" cy="62" r="30" fill="#2E2E2B"/><path d="M38 150 C38 110 66 98 100 98 C134 98 162 110 162 150Z" fill="#2E2E2B"/><text x="100" y="76" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="44" fill="#F2A33A">?</text></svg>
+<figcaption><b>Founder one</b><span>Name, story and face revealed soon. A clue is coming.</span></figcaption></figure>
+<figure><svg viewBox="0 0 200 150" role="img" aria-label="Silhouette of the second founder, not yet revealed"><circle cx="100" cy="62" r="30" fill="#2E2E2B"/><path d="M38 150 C38 110 66 98 100 98 C134 98 162 110 162 150Z" fill="#2E2E2B"/><text x="100" y="76" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="44" fill="#F2A33A">?</text></svg>
+<figcaption><b>Founder two</b><span>Name, story and face revealed soon. A clue is coming.</span></figcaption></figure>
+</div>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="wrap reveal">
+<div class="signup">
+<h2>Hear about the reveal</h2>
+<p>One email on the day we show our faces. Nothing else.</p>
+<p>Reveal date to be announced.</p>
+<form id="notify" novalidate>
+<label class="field" for="email">Email address<input id="email" name="email" type="email" autocomplete="email" placeholder="you@university.edu" required></label>
+<button class="btn" type="submit">Notify me</button>
+<p class="msg" id="notify-msg" role="status"></p>
+</form>
+</div>
+<div>
+<h2 class="sec-h">What we're building</h2>
+<p class="prose">Every course has its own syllabus, its own language and its own way of thinking. So each Lexicon tutor is built around one subject, starting with computing and mathematics, with more to come.</p>
+<p class="prose" style="margin-top:16px">Each tutor adapts to how you learn, and it works as a tutor and a chatbot at the same time: ask for the answer when you need it, or be taught when you want to understand.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+<section class="deep" id="contact">
+<div class="band"><div class="wrap cta-in">
+<div><h2>Need a tutor for your course?</h2><p>We build a named tutor around your syllabus and materials, for one course or a whole department.</p></div>
+<div><a class="btn" id="talk" href="#contact">Talk to us</a><span class="mail" id="mail"></span></div>
+</div></div>
+<footer class="foot">
+<a class="brand" href="#" aria-label="Lexicon, home"><svg class="owl inv" viewBox="0 0 100 100" aria-hidden="true"><use href="#owl"/></svg><span class="wm">Le<i>x</i>icon</span></a>
+<span>© 2026 Lexicon</span>
+</footer>
+</section>
+
+<script src="js/main.js"></script>
+</body>
+</html>
