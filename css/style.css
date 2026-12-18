@@ -130,14 +130,8 @@ a.other:hover{outline:2px solid var(--c);outline-offset:-2px}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:24px max(5vw,16px) 32px;max-width:calc(1240px + 10vw);margin:0 auto;border-top:1px solid #2A2A28;font-size:14px;color:#B9B9B2}
 .foot .brand{color:#F2F2F0}.foot .owl{width:32px;height:32px}.foot .wm{font-size:24px}
 
-/* ===== How it works ===== */
-.steps{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
-.steps>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(20px,3vw,40px);background:var(--ct);border-radius:28px;padding:clamp(24px,3.5vw,40px)}
-.steps .num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--on);font:500 28px var(--serif)}
-.steps h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:12px}
-.steps .small{margin:12px 0 0;color:var(--mute);font-size:16px;max-width:62ch}
-.built{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}.built .acts{margin-top:0}
-@media(max-width:600px){.steps>li{grid-template-columns:minmax(0,1fr)}}
+/* ===== How it works (coming soon) ===== */
+.soon-page{min-height:52vh}.soon-page .prose{margin-top:20px}.soon-page .btn{margin-top:32px}
 
 /* ===== Preview (app screens) ===== */
 .pv{margin-top:clamp(28px,4vw,48px);background:var(--ct);border-radius:28px;padding:16px}
