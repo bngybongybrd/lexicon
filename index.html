@@ -17,7 +17,7 @@
 <header class="top">
 <a class="brand" href="#" aria-label="Lexicon, home"><svg class="owl" viewBox="0 0 100 100" aria-hidden="true"><use href="#owl"/></svg><span class="wm">Le<i>x</i>icon</span></a>
 <nav class="nav" aria-label="Main">
-<a href="#" data-nav="home">Home</a><a href="#onyx" data-nav="onyx">Onyx</a><a href="#how-it-works" data-nav="how-it-works">How it works</a><a href="#about" data-nav="about">About</a>
+<a href="#" data-nav="home">Home</a><a href="#onyx" data-nav="onyx">Onyx</a><a href="#how-it-works" data-nav="how-it-works">How it works</a><a href="#preview" data-nav="preview">Preview</a><a href="#about" data-nav="about">About</a>
 <button class="btn" data-scroll="contact">For your course</button>
 </nav>
 </header>
@@ -65,13 +65,144 @@
 <!-- TUTOR (Onyx) -->
 <div id="v-tutor" hidden></div>
 
-<!-- HOW IT WORKS (coming soon) -->
+<!-- HOW IT WORKS -->
 <div id="v-how" hidden>
-<section class="band soon-page">
+<section class="band">
 <div class="wrap">
-<h1>How it works</h1>
-<p class="prose">Coming soon. We're writing up how Lexicon tutors are built and how each mode works.</p>
-<a class="btn ghost" href="#">Back to home</a>
+<div class="hero-head">
+<h1>How Onyx works</h1>
+<p class="prose">Onyx is built on the H2 Computing syllabus and the way exams are actually marked. Three things set it apart from a general chatbot.</p>
+</div>
+<ol class="steps">
+<li class="t-onyx"><span class="num" aria-hidden="true">1</span><div><h2>It marks like an examiner</h2><p class="prose">Onyx reads your answer against the mark scheme, point by point. For every mark it shows the words in your answer that earned it, and for every mark you lost it says what was missing.</p><p class="small">Mark points come from school marking schemes and past A-level solutions, and Onyx always shows you which one it used.</p></div></li>
+<li class="t-onyx"><span class="num" aria-hidden="true">2</span><div><h2>It finds the exact line that goes wrong</h2><p class="prose">Paste your Python and Onyx runs it against test cases, the way Paper 2 is checked. It points to the line that breaks, shows a trace, and asks you a question about it instead of handing you the fix.</p><p class="small">Hints come one at a time, each giving away a little more. Every hint is checked so it never contains the corrected code.</p></div></li>
+<li class="t-onyx"><span class="num" aria-hidden="true">3</span><div><h2>It remembers what you get wrong</h2><p class="prose">Every mistake is tagged to the topic it belongs to in the syllabus. Onyx opens each session with a quick retest, spaces the retests out as you get them right, and builds a checkpoint quiz from your weakest topics before prelims.</p><p class="small">If one topic keeps slipping, Onyx checks the topic underneath it first, like the call stack before recursion.</p></div></li>
+</ol>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2 class="sec-h">Three modes, one tutor</h2>
+<dl class="ways t-onyx">
+<div><dt>Answer</dt><dd>A straight answer from your course material, with the source it came from.</dd></div>
+<div><dt>Educator</dt><dd>Socratic teaching: one question at a time, at your pace, until you get there yourself.</dd></div>
+<div><dt>Examiner</dt><dd>Your exam answer marked against the mark scheme, with every mark explained.</dd></div>
+</dl>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="wrap built">
+<div><h2 class="sec-h">Built on the 2027 syllabus</h2><p class="prose">The H2 Computing syllabus (9569) changes for exams from 2027, including a new module on AI and machine learning. Onyx tags every question to the new syllabus and leaves out topics that no longer come up.</p></div>
+<div class="acts"><a class="btn c t-onyx" href="#preview">See the app</a><a class="btn ghost" href="#pilot">Join the pilot</a></div>
+</div>
+</section>
+</div>
+
+<!-- PREVIEW -->
+<div id="v-preview" hidden>
+<section class="band">
+<div class="wrap">
+<div class="hero-head">
+<h1>A look inside Onyx</h1>
+<p class="prose">Four screens from the app we're building. Everything here is sample data, and the questions are written in the style of A-level papers, not taken from one.</p>
+</div>
+<div class="pv t-onyx">
+<div class="pv-tabs" role="tablist" aria-label="App screens">
+<button role="tab" id="tab-today" aria-controls="pv-today" aria-selected="true">Today</button>
+<button role="tab" id="tab-mark" aria-controls="pv-mark" aria-selected="false" tabindex="-1">Mark my answer</button>
+<button role="tab" id="tab-code" aria-controls="pv-code" aria-selected="false" tabindex="-1">Check my code</button>
+<button role="tab" id="tab-mistakes" aria-controls="pv-mistakes" aria-selected="false" tabindex="-1">My mistakes</button>
+</div>
+
+<div class="pv-screen" role="tabpanel" id="pv-today" aria-labelledby="tab-today">
+<div class="pv-dark">
+<p class="pv-kick">Before anything else</p>
+<h3>3-minute retest from Tuesday</h3>
+<p class="pv-sub">Three things you got wrong last time. Get them right twice and they move up a box.</p>
+<ol class="pv-list">
+<li><span>Separate chaining vs linear probing</span><small>Hash tables · Box 1</small></li>
+<li><span>Recursive call must shrink the range</span><small>Recursion · Box 1</small></li>
+<li><span>Spotting a transitive dependency</span><small>Normalisation · Box 2</small></li>
+</ol>
+</div>
+<p class="pv-cap">Every session starts with a short retest of your own mistakes.</p>
+</div>
+
+<div class="pv-screen" role="tabpanel" id="pv-mark" aria-labelledby="tab-mark" hidden>
+<div class="pv-two">
+<div>
+<p class="pv-q"><b>Question · 3 marks</b>A hash table has 5 slots and uses h(key) = key MOD 5. Keys 18 and 23 are inserted in that order. Explain how separate chaining deals with the collision.</p>
+<p class="pv-ans"><b>Your answer</b>Each slot of the table stores a linked list of records. 18 MOD 5 = 3 and 23 MOD 5 = 3, so they collide. <mark>23 is then moved to the next empty slot, which is slot 4.</mark></p>
+</div>
+<div class="pv-panel">
+<p class="pv-score">1 <span>/ 3</span></p>
+<ul class="pv-points">
+<li class="ok">Each slot holds a linked list</li>
+<li class="no">23 joins the same list as 18, at slot 3. <small>Moving 23 to slot 4 is linear probing.</small></li>
+<li class="no">Final state of slot 3 shown</li>
+</ul>
+<p class="pv-bubble">Read your last sentence again: if 23 goes to the next empty slot, what is the linked list in slot 3 for?</p>
+</div>
+</div>
+<p class="pv-cap">Examiner mode: every mark explained, then one question instead of the model answer.</p>
+</div>
+
+<div class="pv-screen" role="tabpanel" id="pv-code" aria-labelledby="tab-code" hidden>
+<div class="pv-two">
+<pre class="pv-src" aria-label="Student code"><span>1  def binary_search(arr, target, low, high):</span><span>2      if low &gt; high:</span><span>3          return -1</span><span>4      mid = (low + high) // 2</span><span>5      if arr[mid] == target:</span><span>6          return mid</span><span>7      elif arr[mid] &lt; target:</span><span class="hit">8          return binary_search(arr, target, mid, high)</span><span>9      else:</span><span>10         return binary_search(arr, target, low, mid - 1)</span></pre>
+<div class="pv-panel">
+<p class="pv-small"><b>4 tests · 2 passed.</b> [2,5], target 5: RecursionError.</p>
+<p class="pv-bubble">Look at line 8. In the trace, the second call has the same low and high as the first. Which value should have changed?</p>
+<p class="pv-locked">Hint 3 · Locked</p>
+</div>
+</div>
+<p class="pv-cap">Onyx runs your code, finds the line, and won't give you the fix.</p>
+</div>
+
+<div class="pv-screen" role="tabpanel" id="pv-mistakes" aria-labelledby="tab-mistakes" hidden>
+<div class="pv-table" role="region" aria-label="Sample mistakes" tabindex="0">
+<table>
+<thead><tr><th scope="col">Mistake</th><th scope="col">Syllabus topic</th><th scope="col">Next retest</th></tr></thead>
+<tbody>
+<tr><th scope="row">Confuses separate chaining with linear probing</th><td>2.1.6 Hash tables</td><td>Today</td></tr>
+<tr><th scope="row">Recursive call does not shrink the range</th><td>2.2.2 Binary search</td><td>Today</td></tr>
+<tr><th scope="row">Misses a transitive dependency in 3NF</th><td>3.3.4 Normalisation</td><td>Today</td></tr>
+<tr><th scope="row">Signs with the public key, not the private key</th><td>5.2.3 Digital signatures</td><td>Monday</td></tr>
+</tbody>
+</table>
+</div>
+<p class="pv-cap">Your mistakes, kept across sessions and tagged to the syllabus. They feed a checkpoint quiz before prelims.</p>
+</div>
+</div>
+<div class="acts"><a class="btn" href="#pilot">Try it first: join the pilot</a><a class="btn ghost" href="#how-it-works">How it works</a></div>
+</div>
+</section>
+</div>
+
+<!-- PILOT -->
+<div id="v-pilot" hidden>
+<section class="band">
+<div class="wrap reveal">
+<div>
+<h1>Join the Onyx pilot</h1>
+<p class="prose" style="margin-top:20px">We're looking for a small group of H2 Computing students and teachers to try Onyx before prelims and tell us what works and what doesn't.</p>
+<dl class="facts one">
+<div><dt>Students</dt><dd>JC1 or JC2, taking H2 Computing. A few short sessions over two weeks, and a quick chat about how it went.</dd></div>
+<div><dt>Teachers</dt><dd>Help us check that Onyx marks the way your school does. You get free access for your class.</dd></div>
+<div><dt>Your data</dt><dd>We only keep conversations with your permission, to improve the tutor. If you're under 18, we'll also ask a parent or guardian.</dd></div>
+</dl>
+</div>
+<div class="signup">
+<h2>Register your interest</h2>
+<p>We'll email you once, when pilot places open.</p>
+<form id="pilot" novalidate>
+<label class="field" for="p-role">I am a<select id="p-role" name="role"><option>JC student</option><option>Teacher</option><option>Parent</option><option>Other</option></select></label>
+<label class="field" for="p-school">School (optional)<input id="p-school" name="school" type="text" autocomplete="organization"></label>
+<label class="field" for="p-email">Email address<input id="p-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<button class="btn" type="submit">Register</button>
+<p class="msg" id="pilot-msg" role="status"></p>
+</form>
+</div>
 </div>
 </section>
 </div>

@@ -1,6 +1,6 @@
 {
 // Put your contact address here, e.g. 'hello@yourdomain.com'. Leave empty until you have one.
-const EMAIL = '';
+const EMAIL = 'lexiconsg.ai@gmail.com';
 
 const T = {
   onyx: {
@@ -90,8 +90,8 @@ function renderTutor(k){
   mountDemo($('#demo-tutor'), k, true);
 }
 
-// Routing on #onyx, #how-it-works, #about
-const PAGES = {about:'About', 'how-it-works':'How it works'};
+// Routing on #onyx, #how-it-works, #preview, #pilot, #about
+const PAGES = {about:'About', 'how-it-works':'How it works', preview:'Preview', pilot:'Join the pilot'};
 function route(){
   const h = location.hash.slice(1);
   const view = T[h] ? 'tutor' : PAGES[h] ? h : h === 'contact' ? null : 'home';
@@ -100,6 +100,8 @@ function route(){
   $('#v-tutor').hidden = view !== 'tutor';
   $('#v-about').hidden = view !== 'about';
   $('#v-how').hidden = view !== 'how-it-works';
+  $('#v-preview').hidden = view !== 'preview';
+  $('#v-pilot').hidden = view !== 'pilot';
   if (view === 'tutor') renderTutor(h);
   const key = view === 'tutor' ? h : view;
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -130,6 +132,36 @@ $('#notify').addEventListener('submit', e => {
     out.innerHTML = `To join the list, send a short note to <a href="mailto:${esc(EMAIL)}?subject=${encodeURIComponent('Reveal list')}&body=${encodeURIComponent('Please email ' + v + ' on reveal day.')}">${esc(EMAIL)}</a>.`;
   } else {
     out.textContent = 'The reveal list opens soon. Check back here in a few days.';
+  }
+});
+
+// Preview: app screen tabs (arrow keys move between tabs)
+const tabs = [...document.querySelectorAll('.pv-tabs [role=tab]')];
+function pick(tab){
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(t));
+  t.addEventListener('keydown', e => {
+    const step = {ArrowRight:1, ArrowLeft:-1}[e.key]; if (!step) return;
+    const next = tabs[(i + step + tabs.length) % tabs.length]; pick(next); next.focus(); e.preventDefault();
+  });
+});
+
+// Pilot sign-up (no backend yet: uses the contact email once EMAIL is set)
+$('#pilot').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = $('#p-email'), out = $('#pilot-msg'), v = input.value.trim();
+  if (!v || !input.checkValidity()){ out.textContent = 'Enter an email address, like you@example.com.'; input.focus(); return; }
+  if (EMAIL){
+    const body = `Role: ${$('#p-role').value}\nSchool: ${$('#p-school').value}\nEmail: ${v}`;
+    out.innerHTML = `To register, send this note to <a href="mailto:${esc(EMAIL)}?subject=${encodeURIComponent('Onyx pilot')}&body=${encodeURIComponent(body)}">${esc(EMAIL)}</a>.`;
+  } else {
+    out.textContent = 'Pilot registration opens soon. Check back here in a few days.';
   }
 });
 }
