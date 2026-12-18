@@ -4,32 +4,46 @@ const EMAIL = '';
 
 const T = {
   onyx: {
-    name:'Onyx', subject:'Computing', badge:'</>',
+    name:'Onyx', subject:'H2 Computing', badge:'</>',
     line:'Patient, dry-humoured and allergic to copy-paste. Onyx makes you find the bug yourself.',
-    covers:['Python and JavaScript','Data structures','Algorithms','Debugging','Databases and SQL','Operating systems'],
-    ways:[['Answer','Ask “What does a hash map do?” and get a clear answer, with the part of your notes it came from.'],['Teach','Ask “Why is my code slow?” and get questions that lead you to the loop.'],['Navigate','Say “Take me through recursion” and choose each next step yourself.']],
+    covers:['Programming fundamentals','Data structures','Algorithms','Computer networks','Databases','Social, ethical and security impact'],
+    ways:[
+      ['Answer','Ask “What does a hash table do?” and get a clear answer, with the part of your notes it came from.'],
+      ['Educator','Say “Take me through recursion” and pick where to start. Onyx then asks the questions that get you there, at your pace.'],
+      ['Examiner','Paste in an exam-style question with your answer and get it marked, with every mark you gained or lost explained.']
+    ],
+    sample:[['u','Why does my loop never end?'],['t','Good question. What condition tells the loop to stop?']],
     modes:{
-      answer:[['u','Why does my loop never end?'],['t','Your loop runs while i < 10, but nothing in the body changes i. Add i += 1 at the end of the loop and it stops after ten passes.']],
-      teach:[['u','Why does my loop never end?'],['t','Good question. What condition tells the loop to stop?'],['u','i < 10'],['t','And what changes i on each pass? Read the loop body slowly.'],['u','Oh. I never increment it.']],
-      navigate:[['u','Take me through loops.'],['t','Sure. Where do you want to start?',['How a while loop checks its condition','Off-by-one errors','When to use for instead of while']],['u','Off-by-one errors.']]
-    }
-  },
-  euler: {
-    name:'Euler', subject:'Mathematics', badge:'π',
-    line:'Calm and curious. Euler would rather give you a hint than the answer, and celebrates every attempt.',
-    covers:['Algebra','Calculus','Linear algebra','Probability','Statistics','Proof writing'],
-    ways:[['Answer','Ask “What is a derivative?” and get a clear answer, with the part of your notes it came from.'],['Teach','Ask “How do I prove this?” and get hints that build the proof with you.'],['Navigate','Say “Walk me through eigenvalues” and choose each next step yourself.']],
-    modes:{
-      answer:[['u','How do I solve x² − 5x + 6 = 0?'],['t','Factor it as (x − 2)(x − 3) = 0, so x = 2 or x = 3. Both check out: 4 − 10 + 6 = 0 and 9 − 15 + 6 = 0.']],
-      teach:[['u','How do I solve x² − 5x + 6 = 0?'],['t','Nice start. Can you find two numbers that multiply to 6 and add to −5?'],['u','−2 and −3?'],['t','Check them: (−2)(−3) = 6 and −2 + −3 = −5. So how could you factor the equation?'],['u','(x − 2)(x − 3) = 0']],
-      navigate:[['u','Walk me through quadratics.'],['t','Happy to. Pick where to begin:',['Factoring','The quadratic formula','Completing the square']],['u','The quadratic formula.']]
+      answer:[
+        ['u','Why does my loop never end?'],
+        ['t','Your loop runs while i < 10, but nothing in the body changes i. Add i += 1 at the end of the loop and it stops after ten passes.']
+      ],
+      educator:[
+        ['u','Can we go through loops? Mine never ends.'],
+        ['t','Sure. Where do you want to start?',['How a loop decides to stop','Updating the counter','Off-by-one errors']],
+        ['u','How a loop decides to stop.'],
+        ['t','Good choice. What condition tells your loop to stop?'],
+        ['u','i < 10'],
+        ['t','And what changes i on each pass? Read the loop body slowly.'],
+        ['u','Oh. I never increment it.']
+      ],
+      examiner:[
+        ['u','Mark my answer, please.\nQ: A sorted list holds 1000 items. Explain why binary search is more efficient than linear search here. [4 marks]\nMy answer: Binary search is faster because it halves the list each time, so it needs fewer comparisons.'],
+        ['t','2 out of 4 marks.',[
+          'Gained 1: binary search halves the part of the list left to search at each step.',
+          'Gained 1: it needs fewer comparisons.',
+          'Lost 1: no numbers. Binary search needs at most about 10 comparisons for 1000 items; linear search can need all 1000.',
+          'Lost 1: no time complexity. Binary search is O(log n); linear search is O(n).'
+        ]],
+        ['t','Add the worst-case numbers and the time complexities, and that answer gets full marks.']
+      ]
     }
   }
 };
 const MODES = {
   answer:{label:'Answer', cap:'Direct answers, grounded in your course materials.'},
-  teach:{label:'Teach', cap:'Socratic questions that build understanding step by step.'},
-  navigate:{label:'Navigate', cap:'You pick the topic and the pace, and the tutor follows.'}
+  educator:{label:'Educator', cap:'You pick the topic and the pace, and the tutor follows, with Socratic questions that build understanding step by step.'},
+  examiner:{label:'Examiner', cap:'Give it an exam-style question, inspired by A-level and school papers, with your answer. It marks your work, tells you how many marks you got, and explains where you gained and lost them.'}
 };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -37,7 +51,7 @@ const owl = (k, label) => `<svg class="owl t-${k}" viewBox="0 0 100 100" ${label
 const msgs = list => list.map((m, i) => `<li class="${m[0]}" style="--i:${i}"><span class="vh">${m[0] === 'u' ? 'Student' : 'Tutor'}: </span>${esc(m[1])}${m[2] ? '<ul>' + m[2].map(o => `<li>${esc(o)}</li>`).join('') + '</ul>' : ''}</li>`).join('');
 
 function mountDemo(el, tutor, lock){
-  const st = {tutor, mode:'teach'};
+  const st = {tutor, mode:'educator'};
   const draw = () => {
     const t = T[st.tutor];
     el.className = `demo t-${st.tutor}${lock ? ' lock' : ''}`;
@@ -57,37 +71,39 @@ function mountDemo(el, tutor, lock){
 
 // Home: demo and roster
 mountDemo($('#demo-home'), 'onyx', false);
-$('#roster').innerHTML = Object.entries(T).map(([k, t]) => `<article class="row t-${k}"><div class="wrap row-in">${owl(k, t.name)}<div><h3 class="name">${t.name}</h3><p class="subj">${t.subject}</p><p class="prose">${esc(t.line)}</p><a class="link" href="#${k}">Meet ${t.name}</a></div><ol class="msgs" aria-label="Sample exchange with ${t.name}">${msgs(t.modes.teach.slice(0, 2))}</ol></div></article>`).join('');
+$('#roster').innerHTML = Object.entries(T).map(([k, t]) => `<article class="row t-${k}"><div class="wrap row-in">${owl(k, t.name)}<div><h3 class="name">${t.name}</h3><p class="subj">${t.subject}</p><p class="prose">${esc(t.line)}</p><a class="link" href="#${k}">Meet ${t.name}</a></div><ol class="msgs" aria-label="Sample exchange with ${t.name}">${msgs(t.sample)}</ol></div></article>`).join('');
 
 // Tutor page
 function renderTutor(k){
   const t = T[k], others = Object.keys(T).filter(x => x !== k);
   const v = $('#v-tutor');
   v.className = `t-${k}`;
-  v.innerHTML = `<section class="band th"><div class="wrap th-in">
+  v.innerHTML = `<section class="band th"><div class="wrap"><a class="back" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back to all tutors</a></div><div class="wrap th-in">
     <div class="big">${owl(k, t.name)}<span class="badge" aria-hidden="true">${esc(t.badge)}</span></div>
-    <div><a class="back" href="#">Back to all tutors</a><p class="subj" style="margin:12px 0 0">${t.subject} tutor</p><h1 class="poster">${t.name}</h1><p class="prose" style="font-size:21px">${esc(t.line)}</p>
+    <div><p class="subj">${t.subject} tutor</p><h1 class="poster">${t.name}</h1><p class="prose" style="font-size:21px">${esc(t.line)}</p>
     <div class="acts"><button class="btn c" data-scroll="try">Try a conversation</button><button class="btn ghost" data-scroll="covers">What ${t.name} covers</button></div></div>
   </div></section>
-  <section class="band" id="try"><div class="wrap"><h2 class="sec-h">Talk to ${t.name}</h2><div class="demo" id="demo-tutor"></div><p class="note">Sample conversations, written to show each mode.</p></div></section>
-  <section class="band" id="covers" style="padding-top:0"><div class="wrap"><h2 class="sec-h">What ${t.name} covers</h2><ul class="covers">${t.covers.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></section>
+  <section class="band" id="try"><div class="wrap"><h2 class="sec-h">Talk to ${t.name}</h2><div class="demo" id="demo-tutor"></div><p class="note">Sample conversations, written to show each mode. The exam question is written in the style of A-level papers, not taken from one.</p></div></section>
+  <section class="band" id="covers" style="padding-top:0"><div class="wrap"><h2 class="sec-h">What ${t.name} covers</h2><ul class="covers">${t.covers.map(c => `<li>${esc(c)}</li>`).join('')}</ul><p class="more">And more, across the rest of the syllabus.</p></div></section>
   <section class="band" style="padding-top:0"><div class="wrap"><h2 class="sec-h">Three ways to learn with ${t.name}</h2><dl class="ways">${t.ways.map(w => `<div><dt>${w[0]}</dt><dd>${esc(w[1])}</dd></div>`).join('')}</dl></div></section>
   <section class="band" style="padding-top:0"><div class="wrap"><h2 class="sec-h">Meet the others</h2><div class="others">${others.map(o => `<a class="other t-${o}" href="#${o}">${owl(o)}<span><b>${T[o].name}</b><small>${T[o].subject}</small></span></a>`).join('')}<div class="other"><span class="q" aria-hidden="true">?</span><span><b>Next</b><small>Revealed soon</small></span></div></div></div></section>`;
   mountDemo($('#demo-tutor'), k, true);
 }
 
-// Routing on #onyx, #euler, #about
+// Routing on #onyx, #how-it-works, #about
+const PAGES = {about:'About', 'how-it-works':'How it works'};
 function route(){
   const h = location.hash.slice(1);
-  const view = T[h] ? 'tutor' : h === 'about' ? 'about' : h === 'contact' ? null : 'home';
+  const view = T[h] ? 'tutor' : PAGES[h] ? h : h === 'contact' ? null : 'home';
   if (!view) return;
   $('#v-home').hidden = view !== 'home';
   $('#v-tutor').hidden = view !== 'tutor';
   $('#v-about').hidden = view !== 'about';
+  $('#v-how').hidden = view !== 'how-it-works';
   if (view === 'tutor') renderTutor(h);
   const key = view === 'tutor' ? h : view;
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  document.title = view === 'tutor' ? `${T[h].name}, ${T[h].subject.toLowerCase()} tutor | Lexicon` : view === 'about' ? 'About | Lexicon' : 'Lexicon tutors';
+  document.title = view === 'tutor' ? `${T[h].name} | Lexicon` : PAGES[view] ? `${PAGES[view]} | Lexicon` : 'Lexicon';
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
